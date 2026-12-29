@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aura Music — Premium Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <button class="icon-btn brand-logo" id="logoBtn" title="Aura Music">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M7.5 9.5C10 7.5 14 7.5 16.5 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M8.5 13C10.5 11.5 13.5 11.5 15.5 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M9.8 16.2C11 15.3 13 15.3 14.2 16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="icon-btn sidebar-collapse-btn" id="sidebarCollapseBtn" title="Toggle Sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="9" y1="4" x2="9" y2="20"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav-list" id="desktopNav">
+          <button class="nav-item active" data-page="home">
+            <span class="nav-indicator"></span>
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-page="search">
+            <span class="nav-indicator"></span>
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+            </svg>
+            <span>Cari</span>
+          </button>
+          <button class="nav-item" data-page="library">
+            <span class="nav-indicator"></span>
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>Koleksi Kamu</span>
+          </button>
+          <button class="nav-item" data-page="profile">
+            <span class="nav-indicator"></span>
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+            </svg>
+            <span>Profile</span>
+          </button>
+          <button class="nav-item" data-page="settings">
+            <span class="nav-indicator"></span>
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Playlists</div>
+          <div class="sidebar-links" id="sidebarPlaylists"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Koleksi Lagu</div>
+          <div class="sidebar-links" id="sidebarKoleksi"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button class="user-pill" id="sidebarUserPill" data-page="profile">
+          <img id="sidebarAvatar" class="avatar-xs" alt="Aura" />
+          <span id="sidebarUserName">Aura</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <!-- MOBILE TOP BAR / DESKTOP HEADER -->
+      <header class="top-header" id="topHeader">
+        <div class="header-left">
+          <button class="icon-btn mobile-only" id="mobileCollapseHeaderBtn" style="display:none" title="Kembali">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <div class="history-btns desktop-only">
+            <button class="icon-btn" id="navBackBtn" title="Kembali">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="navForwardBtn" title="Maju">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+          <div class="header-title-wrap">
+            <h1 class="header-title" id="headerTitle">Selamat Malam</h1>
+            <span class="header-subtitle mobile-only" id="headerSubtitleMobile">Hai, Aura</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="icon-btn" id="headerSearchShortcut" title="Cari">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="headerNotifBtn" title="Notifikasi">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+          <button class="avatar-btn" id="headerAvatarBtn" data-page="profile" title="Profil">
+            <img id="headerAvatar" class="avatar-sm" alt="Aura" />
+          </button>
+        </div>
+      </header>
+
+      <!-- PAGE CONTAINER (BROWSE PAGES) -->
+      <main class="page-scroll" id="pageContainer">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+
+      <!-- DESKTOP FULL-SCREEN NOW PLAYING VIEW -->
+      <section class="fullplayer-view desktop-fullplayer" id="desktopFullPlayer" aria-hidden="true">
+        <div class="fp-header">
+          <div class="fp-header-left">
+            <button class="icon-btn fp-collapse-btn" id="fpCollapseBtn" title="Perkecil ke Beranda">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="history-btns">
+              <button class="icon-btn" id="fpBackBtn" title="Kembali">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button class="icon-btn" id="fpForwardBtn" title="Maju">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            </div>
+            <span class="fp-breadcrumb" id="fpContextLabel">Now Playing</span>
+          </div>
+
+          <div class="fp-header-right">
+            <button class="icon-btn" id="fpQueueBtn" title="Antrean & Playlist">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <circle cx="3.5" cy="6" r="1" fill="currentColor"/>
+                <circle cx="3.5" cy="12" r="1" fill="currentColor"/>
+                <circle cx="3.5" cy="18" r="1" fill="currentColor"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="fpShareBtn" title="Bagikan Lagu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="fpDeviceBtn" title="Perangkat Audio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="4" width="16" height="12" rx="2"/>
+                <rect x="16" y="10" width="6" height="10" rx="1.5"/>
+                <line x1="6" y1="20" x2="12" y2="20"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="fpSleepBtn" title="Sleep Timer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="fp-content">
+          <!-- Left Column: Artwork + Track Meta -->
+          <div class="fp-left-col">
+            <div class="fp-artwork-stage">
+              <div class="fp-ambient-glow" id="fpAmbientGlow"></div>
+              <div class="fp-cover-wrapper">
+                <img id="fpCoverImg" class="fp-cover-img" alt="Album Cover" />
+              </div>
+            </div>
+
+            <div class="fp-meta-row">
+              <div class="fp-track-info">
+                <h2 class="fp-track-title" id="fpTrackTitle">Midnight Echoes</h2>
+                <p class="fp-artist-name" id="fpArtistName">Aura &amp; The Architects</p>
+              </div>
+              <div class="fp-meta-actions">
+                <span class="quality-badge" id="fpQualityBadge">HI-RES / AUDIUS</span>
+                <button class="icon-btn like-btn" id="fpLikeBtn" title="Simpan ke Koleksi">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                </button>
+                <button class="icon-btn" id="fpMoreBtn" title="Opsi Lainnya">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="5" r="1.2" fill="currentColor"/>
+                    <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+                    <circle cx="12" cy="19" r="1.2" fill="currentColor"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Synced Lyrics -->
+          <div class="fp-right-col">
+            <div class="lyrics-wrapper" id="desktopLyricsWrapper">
+              <div class="lyrics-scroll" id="desktopLyricsScroll"></div>
+              <div class="lyrics-scrollbar"><div class="lyrics-scrollbar-thumb" id="desktopLyricsThumb"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOBILE FULL-SCREEN NOW PLAYING VIEW -->
+      <section class="fullplayer-mobile" id="mobileFullPlayer" aria-hidden="true">
+        <div class="mfp-header">
+          <div class="mfp-header-left">
+            <button class="icon-btn" id="mfpCollapseBtn" title="Perkecil">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <span class="mfp-source-label" id="mfpContextLabel">NOW PLAYING</span>
+          </div>
+          <div class="mfp-header-right">
+            <button class="icon-btn" id="mfpQueueBtn" title="Antrean">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <polygon points="3 4 6 6 3 8" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="mfpShareBtn" title="Bagikan">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="mfpDeviceBtn" title="Perangkat">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="4" width="16" height="12" rx="2"/>
+                <rect x="16" y="10" width="6" height="10" rx="1.5"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="mfpSleepBtn" title="Sleep Timer">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mfp-cover-stage">
+          <div class="mfp-ambient-glow" id="mfpAmbientGlow"></div>
+          <img id="mfpCoverImg" class="mfp-cover-img" alt="Album Cover" />
+        </div>
+
+        <div class="mfp-meta-row">
+          <div class="mfp-track-info">
+            <h2 class="mfp-track-title" id="mfpTrackTitle">Midnight Echoes</h2>
+            <p class="mfp-artist-name" id="mfpArtistName">Aura &amp; The Architects</p>
+          </div>
+          <div class="mfp-meta-actions">
+            <span class="quality-badge mfp-badge" id="mfpQualityBadge">HI-RES / AUDIUS</span>
+            <button class="icon-btn like-btn" id="mfpLikeBtn" title="Suka">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="mfpMoreBtn" title="Lainnya">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="5" cy="12" r="1.2" fill="currentColor"/>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+                <circle cx="19" cy="12" r="1.2" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mfp-lyrics-box" id="mobileLyricsWrapper">
+          <div class="lyrics-scroll" id="mobileLyricsScroll"></div>
+          <div class="lyrics-scrollbar"><div class="lyrics-scrollbar-thumb" id="mobileLyricsThumb"></div></div>
+        </div>
+
+        <div class="mfp-progress-wrap">
+          <div class="seek-bar-container mfp-seek-container" id="mfpSeekBar">
+            <div class="seek-track">
+              <div class="seek-buffered" id="mfpBuffered"></div>
+              <div class="seek-fill" id="mfpSeekFill"></div>
+              <div class="seek-thumb" id="mfpSeekThumb"></div>
+            </div>
+            <div class="seek-tooltip" id="mfpSeekTooltip">02:14</div>
+          </div>
+          <div class="mfp-times-row">
+            <span class="time-label" id="mfpCurrentTime">02:14</span>
+            <span class="time-label" id="mfpTotalTime">05:42</span>
+          </div>
+        </div>
+
+        <div class="mfp-controls-row">
+          <button class="icon-btn ctrl-btn shuffle-btn active" id="mfpShuffleBtn" title="Acak">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+              <line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+            <span class="shuffle-dot"></span>
+          </button>
+          <button class="icon-btn ctrl-btn" id="mfpPrevBtn" title="Sebelumnya">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="19 20 9 12 19 4 19 20"/>
+              <rect x="5" y="4" width="2.5" height="16"/>
+            </svg>
+          </button>
+          <button class="play-circle-btn mfp-play-btn" id="mfpPlayPauseBtn" title="Putar / Jeda">
+            <svg id="mfpPlayIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <svg id="mfpPauseIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4.5" height="16"/>
+              <rect x="13.5" y="4" width="4.5" height="16"/>
+            </svg>
+          </button>
+          <button class="icon-btn ctrl-btn" id="mfpNextBtn" title="Berikutnya">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <rect x="16.5" y="4" width="2.5" height="16"/>
+            </svg>
+          </button>
+          <button class="icon-btn ctrl-btn repeat-btn" id="mfpRepeatBtn" title="Ulangi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+            <span class="repeat-one-badge" id="mfpRepeatBadge">1</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PERSISTENT BOTTOM PLAYER BAR (DESKTOP) + MINI NOW-PLAYING (MOBILE HOME) -->
+      <div class="bottom-dock" id="bottomDock">
+        <!-- Mobile Floating Mini Player (Visible on Mobile Browse) -->
+        <div class="mobile-mini-player" id="mobileMiniPlayer">
+          <div class="mini-progress-line"><div class="mini-progress-fill" id="miniProgressFill"></div></div>
+          <div class="mobile-mini-inner" id="mobileMiniOpenFull">
+            <img id="miniCoverImg" class="mini-cover" alt="Cover" />
+            <div class="mini-meta">
+              <div class="mini-title" id="miniTrackTitle">Midnight Echoes •</div>
+              <div class="mini-artist" id="miniArtistName">Aura &amp; The Architects</div>
+            </div>
+          </div>
+          <div class="mobile-mini-actions">
+            <button class="icon-btn mini-like-btn" id="miniLikeBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+            <button class="icon-btn mini-play-btn" id="miniPlayPauseBtn">
+              <svg id="miniPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <svg id="miniPauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4.5" height="16"/>
+                <rect x="13.5" y="4" width="4.5" height="16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Bottom Bar -->
+        <div class="desktop-player-bar" id="desktopPlayerBar">
+          <!-- Left: Track Info -->
+          <div class="dp-left">
+            <img id="dpCoverImg" class="dp-cover" alt="Cover" />
+            <div class="dp-meta">
+              <div class="dp-title" id="dpTrackTitle">Midnight Echoes</div>
+              <div class="dp-artist" id="dpArtistName">Aura &amp; The Architects</div>
+            </div>
+            <button class="icon-btn like-btn" id="dpLikeBtn" title="Simpan ke Koleksi">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Center: Controls + Progress -->
+          <div class="dp-center">
+            <div class="dp-controls">
+              <button class="icon-btn ctrl-btn shuffle-btn active" id="dpShuffleBtn" title="Acak">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="16 3 21 3 21 8"/>
+                  <line x1="4" y1="20" x2="21" y2="3"/>
+                  <polyline points="21 16 21 21 16 21"/>
+                  <line x1="15" y1="15" x2="21" y2="21"/>
+                  <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span class="shuffle-dot"></span>
+              </button>
+              <button class="icon-btn ctrl-btn" id="dpPrevBtn" title="Sebelumnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="19 20 9 12 19 4 19 20"/>
+                  <rect x="5" y="4" width="2.5" height="16"/>
+                </svg>
+              </button>
+              <button class="play-circle-btn dp-play-btn" id="dpPlayPauseBtn" title="Putar / Jeda">
+                <svg id="dpPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <svg id="dpPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4.5" height="16"/>
+                  <rect x="13.5" y="4" width="4.5" height="16"/>
+                </svg>
+              </button>
+              <button class="icon-btn ctrl-btn" id="dpNextBtn" title="Berikutnya">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 4 15 12 5 20 5 4"/>
+                  <rect x="16.5" y="4" width="2.5" height="16"/>
+                </svg>
+              </button>
+              <button class="icon-btn ctrl-btn repeat-btn" id="dpRepeatBtn" title="Ulangi">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="17 1 21 5 17 9"/>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                  <polyline points="7 23 3 19 7 15"/>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+                <span class="repeat-one-badge" id="dpRepeatBadge">1</span>
+              </button>
+            </div>
+
+            <div class="dp-progress-row">
+              <span class="time-label" id="dpCurrentTime">02:14</span>
+              <div class="seek-bar-container" id="dpSeekBar">
+                <div class="seek-track">
+                  <div class="seek-buffered" id="dpBuffered"></div>
+                  <div class="seek-fill" id="dpSeekFill"></div>
+                  <div class="seek-thumb" id="dpSeekThumb"></div>
+                </div>
+                <div class="seek-tooltip" id="dpSeekTooltip">02:14</div>
+              </div>
+              <span class="time-label" id="dpTotalTime">05:42</span>
+            </div>
+          </div>
+
+          <!-- Right: Volume + Lyrics Toggle + Expand -->
+          <div class="dp-right">
+            <div class="volume-wrap">
+              <button class="icon-btn" id="dpMuteBtn" title="Bisukan / Aktifkan Suara">
+                <svg id="volIconHigh" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <svg id="volIconLow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+                <svg id="volIconMuted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <line x1="23" y1="9" x2="17" y2="15"/>
+                  <line x1="17" y1="9" x2="23" y2="15"/>
+                </svg>
+              </button>
+              <div class="volume-slider-wrap" id="dpVolumeBar">
+                <div class="volume-track">
+                  <div class="volume-fill" id="dpVolumeFill"></div>
+                  <div class="volume-thumb" id="dpVolumeThumb"></div>
+                </div>
+              </div>
+            </div>
+
+            <button class="icon-btn desktop-only" id="dpLyricsToggleBtn" title="Tampilkan Lirik">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 6h16M4 12h12M4 18h8"/>
+              </svg>
+            </button>
+            <button class="icon-btn desktop-only" id="dpQueueBtn" title="Antrean">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <circle cx="3.5" cy="6" r="1" fill="currentColor"/>
+                <circle cx="3.5" cy="12" r="1" fill="currentColor"/>
+                <circle cx="3.5" cy="18" r="1" fill="currentColor"/>
+              </svg>
+            </button>
+            <button class="icon-btn desktop-only" id="dpExpandBtn" title="Layar Penuh">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE BOTTOM NAVIGATION -->
+      <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigasi Mobile">
+        <button class="mnav-item active" data-page="home">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L3 10.5V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.5L12 3z"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="mnav-item" data-page="search">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <span>Cari</span>
+        </button>
+        <button class="mnav-item" data-page="library">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Koleksi Kamu</span>
+        </button>
+        <button class="mnav-item" data-page="profile">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/>
+          </svg>
+          <span>Profile</span>
+        </button>
+        <button class="mnav-item" data-page="settings">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Pengaturan</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- QUEUE / UP NEXT DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="queue-drawer" id="queueDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Antrean Putar</h3>
+        <span class="drawer-subtitle" id="queueCountLabel">6 trek dalam antrean</span>
+      </div>
+      <button class="icon-btn" id="closeQueueDrawerBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-autoplay-bar">
+      <div>
+        <div class="autoplay-title">Autoplay Similar Tracks</div>
+        <div class="autoplay-desc">Putar trek serupa otomatis saat antrean habis</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="autoplayToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="drawer-body" id="queueListContainer"></div>
+  </aside>
+
+  <!-- CONTEXT POPOVER (DEVICE / SLEEP / MORE) -->
+  <div class="popover" id="contextPopover" aria-hidden="true"></div>
+
+  <!-- MODAL ROOT -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- HIDDEN AUDIO ELEMENT -->
+  <audio id="audioEngine" preload="metadata"></audio>
+
+  <script src="data.js"></script>
+  <script src="providers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
